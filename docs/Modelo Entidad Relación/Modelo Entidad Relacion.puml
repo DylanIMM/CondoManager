@@ -1,0 +1,163 @@
+@startuml title Modelo Entidad-Relacion - CondoManager
+
+hide circle
+skinparam linetype ortho
+
+entity "Usuario" as Usuario {
+    * id : INT <<PK>>
+    --
+    nombre : VARCHAR
+    apellido : VARCHAR
+    identificacion : ENUM
+    numero_identificacion : VARCHAR
+    email : VARCHAR
+    contraseña : VARCHAR
+    telefono : VARCHAR
+}
+
+entity "Admin" as Admin {
+    * id_admin : INT <<PK, FK>>
+    --
+    fecha_inicio : DATE
+    fecha_fin : DATE
+    activo : BOOLEAN
+}
+
+entity "Dueño" as Dueno {
+    * id_dueno : INT <<PK, FK>>
+    --
+    fecha_compra : DATE
+    fecha_venta : DATE
+    activo : BOOLEAN
+}
+
+entity "Condominio" as Condominio {
+    * id_condominio : INT <<PK>>
+    --
+    id_admin : INT <<FK>>
+    nombre : VARCHAR
+    tipo : ENUM
+    direccion : VARCHAR
+    ciudad : VARCHAR
+    provincia : VARCHAR
+    pais : VARCHAR
+    telefono : VARCHAR
+    email : VARCHAR
+    descripcion : VARCHAR
+}
+
+entity "Unidad_Inmobiliaria" as Unidad {
+    * id_unidad : INT <<PK>>
+    --
+    id_condominio : INT <<FK>>
+    id_dueno : INT <<FK>>
+    numero : VARCHAR
+    piso : INT
+    metraje : DECIMAL(10,2)
+    estado : ENUM
+}
+
+entity "Tipo_Alicuota" as TipoAlicuota {
+    * id_tipo_alicuota : INT <<PK>>
+    --
+    nombre : VARCHAR
+    descripcion : VARCHAR
+}
+
+entity "Valor_Alicuota" as ValorAlicuota {
+    * id_valor_alicuota : INT <<PK>>
+    --
+    id_unidad : INT <<FK>>
+    id_tipo_alicuota : INT <<FK>>
+    monto : DECIMAL(10,2)
+    fecha_inicio : DATE
+    fecha_limite : DATE
+
+}
+
+entity "Pago_Alicuota" as PagoAlicuota {
+    * id_pago : INT <<PK>>
+    --
+    id_dueno : INT <<FK>>
+    id_unidad : INT <<FK>>
+    id_valor_alicuota : INT <<FK>>
+    id_comprobante : INT <<FK>>
+    concepto : VARCHAR
+    descripcion : VARCHAR
+    fecha : DATETIME
+}
+
+entity "Categoria" as Categoria {
+    * id : INT <<PK>>
+    --
+    nombre : VARCHAR
+    descripcion : VARCHAR
+    tipo : ENUM
+}
+
+entity "Proveedor" as Proveedor {
+    * id_proveedor : INT <<PK>>
+    --
+    identificacion : ENUM
+    numero_identificacion : VARCHAR
+    nombre : VARCHAR
+    telefono : VARCHAR
+    email : VARCHAR
+    direccion : VARCHAR
+    detalle_servicio: VARCHAR
+}
+
+entity "Comprobante" as Comprobante {
+    * id_comprobante : INT <<PK>>
+    --
+    nombre : VARCHAR
+    ruta_archivo : VARCHAR
+    tipo_archivo : VARCHAR
+    fecha_subida : DATETIME
+}
+
+entity "Gasto" as Gasto {
+    * id_gasto : INT <<PK>>
+    --
+    id_condominio : INT <<FK>>
+    id_categoria : INT <<FK>>
+    id_proveedor : INT <<FK>>
+    id_comprobante : INT <<FK>>
+    concepto : VARCHAR
+    descripcion : VARCHAR
+    monto : DECIMAL(10,2)
+    fecha : DATETIME
+}
+
+' =========================
+' RELACIONES
+' =========================
+
+' Especializacion de usuarios
+Usuario ||--o| Admin : especializacion
+Usuario ||--o| Dueno : especializacion
+
+' Administracion de condominios
+Admin ||--o{ Condominio : administra
+
+' Unidades inmobiliarias y propietarios
+Condominio ||--o{ Unidad : contiene
+Dueno ||--o{ Unidad : posee
+
+' Configuracion de alicuotas
+Unidad ||--o{ ValorAlicuota : tiene
+TipoAlicuota ||--o{ ValorAlicuota : clasifica
+
+' Pagos de alicuotas
+Dueno ||--o{ PagoAlicuota : realiza
+Unidad ||--o{ PagoAlicuota : recibe
+ValorAlicuota ||--o{ PagoAlicuota : corresponde
+Comprobante ||--o| PagoAlicuota : respalda
+
+' Registro de gastos
+Condominio ||--o{ Gasto : registra
+Categoria ||--o{ Gasto : clasifica
+Proveedor ||--o{ Gasto : recibe
+Comprobante ||--o| Gasto : respalda
+
+@enduml

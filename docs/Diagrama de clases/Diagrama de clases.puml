@@ -1,0 +1,178 @@
+@startuml title Diagrama de Clases - CondoManager
+
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+
+' =========================
+' ENUMERACIONES
+' =========================
+
+enum TipoIdentificacion {
+    CEDULA
+    PASAPORTE
+}
+
+enum TipoCondominio {
+    EDIFICIO
+    CONJUNTO_HABITACIONAL
+}
+
+enum EstadoUnidad {
+    OCUPADA
+    ARRENDADA
+    DESOCUPADA
+}
+
+enum TipoIdentificacionProveedor {
+    CEDULA
+    RUC
+}
+
+enum TipoCategoria {
+    RECURRENTE
+    NO_RECURRENTE
+}
+
+' =========================
+' USUARIOS
+' =========================
+
+class Usuario {
+    - id: number
+    - nombre: string
+    - apellido: string
+    - identificacion: TipoIdentificacion
+    - numeroIdentificacion: string
+    - email: string
+    - contrasena: string
+    - telefono: string
+}
+
+class Admin {
+    - fechaInicio: Date
+    - fechaFin: Date
+    - activo: boolean
+}
+
+class Dueno {
+    - fechaCompra: Date
+    - fechaVenta: Date
+    - activo: boolean
+}
+
+Usuario <|-- Admin
+Usuario <|-- Dueno
+
+' =========================
+' CONDOMINIOS Y UNIDADES
+' =========================
+
+class Condominio {
+    - idCondominio: number
+    - nombre: string
+    - tipo: TipoCondominio
+    - direccion: string
+    - ciudad: string
+    - provincia: string
+    - pais: string
+    - telefono: string
+    - email: string
+    - descripcion: string
+}
+
+class UnidadInmobiliaria {
+    - idUnidad: number
+    - numero: string
+    - piso: number
+    - metraje: number
+    - estado: EstadoUnidad
+}
+
+Admin "1" -- "0..*" Condominio : administra
+Condominio "1" -- "0..*" UnidadInmobiliaria : contiene
+Dueno "1" -- "0..*" UnidadInmobiliaria : posee
+
+' =========================
+' ALICUOTAS
+' =========================
+
+class TipoAlicuota {
+    - idTipoAlicuota: number
+    - nombre: string
+    - descripcion: string
+}
+
+class ValorAlicuota {
+    - idValorAlicuota: number
+    - monto: number
+    - fechaInicio: Date
+    - fechaLimite: Date
+}
+
+UnidadInmobiliaria "1" -- "0..*" ValorAlicuota : tiene
+TipoAlicuota "1" -- "0..*" ValorAlicuota : clasifica
+
+' =========================
+' PAGOS
+' =========================
+
+class PagoAlicuota {
+    - idPago: number
+    - concepto: string
+    - descripcion: string
+    - fecha: Date
+}
+
+Dueno "1" -- "0..*" PagoAlicuota : realiza
+UnidadInmobiliaria "1" -- "0..*" PagoAlicuota : recibe
+ValorAlicuota "1" -- "0..*" PagoAlicuota : corresponde
+PagoAlicuota "1" -- "1" Comprobante : tiene
+
+' =========================
+' GASTOS Y PROVEEDORES
+' =========================
+
+class Categoria {
+    - id: number
+    - nombre: string
+    - descripcion: string
+    - tipo: TipoCategoria
+}
+
+class Proveedor {
+    - idProveedor: number
+    - identificacion: TipoIdentificacionProveedor
+    - numeroIdentificacion: string
+    - nombre: string
+    - telefono: string
+    - email: string
+    - direccion: string
+    - detalleServicio: string
+}
+
+class Gasto {
+    - idGasto: number
+    - concepto: string
+    - descripcion: string
+    - monto: number
+    - fecha: Date
+}
+
+Condominio "1" -- "0..*" Gasto : registra
+Categoria "1" -- "0..*" Gasto : clasifica
+Proveedor "1" -- "0..*" Gasto : recibe
+Gasto "1" -- "1" Comprobante : tiene
+
+' =========================
+' COMPROBANTES
+' =========================
+
+class Comprobante {
+    - idComprobante: number
+    - nombre: string
+    - rutaArchivo: string
+    - tipoArchivo: string
+    - fechaSubida: Date
+}
+
+@enduml

@@ -1,0 +1,345 @@
+import type {
+  Admin,
+  Categoria,
+  Comprobante,
+  Condominio,
+  Dueno,
+  Gasto,
+  PagoAlicuota,
+  Proveedor,
+  TipoAlicuota,
+  UnidadInmobiliaria,
+  ValorAlicuota,
+} from '../types/domain';
+
+export const mockAdmins: Admin[] = [
+  {
+    id: 1,
+    nombre: 'Carlos',
+    apellido: 'Mendoza',
+    identificacion: 'CEDULA',
+    numeroIdentificacion: '1712345678',
+    email: 'admin@condomanager.ec',
+    contrasena: 'admin123',
+    telefono: '0991234567',
+    fechaInicio: '2024-01-15',
+    fechaFin: null,
+    activo: true,
+  },
+  {
+    id: 2,
+    nombre: 'Lucía',
+    apellido: 'Vargas',
+    identificacion: 'CEDULA',
+    numeroIdentificacion: '1723456789',
+    email: 'lucia.vargas@condomanager.ec',
+    contrasena: 'admin123',
+    telefono: '0987654321',
+    fechaInicio: '2024-06-01',
+    fechaFin: null,
+    activo: true,
+  },
+];
+
+export const mockDuenos: Dueno[] = [
+  {
+    id: 3,
+    nombre: 'María',
+    apellido: 'González',
+    identificacion: 'CEDULA',
+    numeroIdentificacion: '1719876543',
+    email: 'dueno@condomanager.ec',
+    contrasena: 'dueno123',
+    telefono: '0994561230',
+    fechaCompra: '2022-03-10',
+    fechaVenta: null,
+    activo: true,
+  },
+  {
+    id: 4,
+    nombre: 'Javier',
+    apellido: 'Salazar',
+    identificacion: 'CEDULA',
+    numeroIdentificacion: '1709871234',
+    email: 'javier.salazar@correo.ec',
+    contrasena: 'dueno123',
+    telefono: '0981122334',
+    fechaCompra: '2023-08-20',
+    fechaVenta: null,
+    activo: true,
+  },
+  {
+    id: 5,
+    nombre: 'Ana',
+    apellido: 'Paredes',
+    identificacion: 'PASAPORTE',
+    numeroIdentificacion: 'P9823412',
+    email: 'ana.paredes@correo.ec',
+    contrasena: 'dueno123',
+    telefono: '0998877665',
+    fechaCompra: '2021-11-05',
+    fechaVenta: '2025-02-01',
+    activo: false,
+  },
+];
+
+export const mockCondominios: Condominio[] = [
+  {
+    idCondominio: 1,
+    idAdmin: 1,
+    nombre: 'Edificio Mirador del Parque',
+    tipo: 'EDIFICIO',
+    direccion: 'Av. República del Salvador N34-120',
+    ciudad: 'Quito',
+    provincia: 'Pichincha',
+    pais: 'Ecuador',
+    telefono: '022456789',
+    email: 'mirador@condomanager.ec',
+    descripcion: 'Edificio residencial de 12 pisos con áreas comunales.',
+  },
+  {
+    idCondominio: 2,
+    idAdmin: 1,
+    nombre: 'Conjunto Habitacional Los Álamos',
+    tipo: 'CONJUNTO_HABITACIONAL',
+    direccion: 'Av. Interoceánica Km 8',
+    ciudad: 'Quito',
+    provincia: 'Pichincha',
+    pais: 'Ecuador',
+    telefono: '022891234',
+    email: 'alamos@condomanager.ec',
+    descripcion: 'Conjunto de 24 casas con garita de seguridad.',
+  },
+];
+
+export const mockUnidades: UnidadInmobiliaria[] = [
+  {
+    idUnidad: 1,
+    idCondominio: 1,
+    idDueno: 3,
+    numero: '101',
+    piso: 1,
+    metraje: 95.5,
+    estado: 'OCUPADA',
+  },
+  {
+    idUnidad: 2,
+    idCondominio: 1,
+    idDueno: 3,
+    numero: '402',
+    piso: 4,
+    metraje: 120.0,
+    estado: 'ARRENDADA',
+  },
+  {
+    idUnidad: 3,
+    idCondominio: 1,
+    idDueno: 4,
+    numero: '501',
+    piso: 5,
+    metraje: 110.0,
+    estado: 'OCUPADA',
+  },
+  {
+    idUnidad: 4,
+    idCondominio: 1,
+    idDueno: null,
+    numero: '603',
+    piso: 6,
+    metraje: 85.0,
+    estado: 'DESOCUPADA',
+  },
+  {
+    idUnidad: 5,
+    idCondominio: 2,
+    idDueno: 4,
+    numero: 'Casa 04',
+    piso: 1,
+    metraje: 165.0,
+    estado: 'OCUPADA',
+  },
+];
+
+export const mockTiposAlicuota: TipoAlicuota[] = [
+  {
+    idTipoAlicuota: 1,
+    nombre: 'Alícuota Ordinaria Mensual',
+    descripcion: 'Mantenimiento general, limpieza y seguridad.',
+  },
+  {
+    idTipoAlicuota: 2,
+    nombre: 'Fondo de Reserva',
+    descripcion: 'Aporte extraordinario para reparaciones mayores.',
+  },
+  {
+    idTipoAlicuota: 3,
+    nombre: 'Mantenimiento de Ascensores',
+    descripcion: 'Cuota específica para servicio técnico de elevadores.',
+  },
+];
+
+export const mockValoresAlicuota: ValorAlicuota[] = [
+  {
+    idValorAlicuota: 1,
+    idUnidad: 1,
+    idTipoAlicuota: 1,
+    monto: 125.0,
+    fechaInicio: '2026-11-01',
+    fechaLimite: '2026-11-10',
+  },
+  {
+    idValorAlicuota: 2,
+    idUnidad: 2,
+    idTipoAlicuota: 1,
+    monto: 155.0,
+    fechaInicio: '2026-11-01',
+    fechaLimite: '2026-11-10',
+  },
+  {
+    idValorAlicuota: 3,
+    idUnidad: 1,
+    idTipoAlicuota: 1,
+    monto: 125.0,
+    fechaInicio: '2026-12-01',
+    fechaLimite: '2026-12-10',
+  },
+  {
+    idValorAlicuota: 4,
+    idUnidad: 3,
+    idTipoAlicuota: 1,
+    monto: 140.0,
+    fechaInicio: '2026-12-01',
+    fechaLimite: '2026-12-10',
+  },
+  {
+    idValorAlicuota: 5,
+    idUnidad: 5,
+    idTipoAlicuota: 2,
+    monto: 80.0,
+    fechaInicio: '2026-12-01',
+    fechaLimite: '2026-12-15',
+  },
+];
+
+export const mockComprobantes: Comprobante[] = [
+  {
+    idComprobante: 1,
+    nombre: 'Comprobante_Transferencia_101_Nov.pdf',
+    rutaArchivo: '/uploads/comprobantes/comp_101_nov.pdf',
+    tipoArchivo: 'application/pdf',
+    fechaSubida: '2026-11-08T10:30:00',
+  },
+  {
+    idComprobante: 2,
+    nombre: 'Comprobante_Transferencia_402_Nov.png',
+    rutaArchivo: '/uploads/comprobantes/comp_402_nov.png',
+    tipoArchivo: 'image/png',
+    fechaSubida: '2026-11-09T15:15:00',
+  },
+  {
+    idComprobante: 3,
+    nombre: 'Factura_Seguridad_Nov2026.pdf',
+    rutaArchivo: '/uploads/comprobantes/fact_seguridad_nov.pdf',
+    tipoArchivo: 'application/pdf',
+    fechaSubida: '2026-11-28T09:00:00',
+  },
+  {
+    idComprobante: 4,
+    nombre: 'Factura_Jardineria_Nov2026.pdf',
+    rutaArchivo: '/uploads/comprobantes/fact_jardineria_nov.pdf',
+    tipoArchivo: 'application/pdf',
+    fechaSubida: '2026-11-29T16:40:00',
+  },
+];
+
+export const mockPagos: PagoAlicuota[] = [
+  {
+    idPago: 1,
+    idDueno: 3,
+    idUnidad: 1,
+    idValorAlicuota: 1,
+    idComprobante: 1,
+    concepto: 'Alícuota Noviembre 2026 - Depto 101',
+    descripcion: 'Transferencia Banco Pichincha #884512',
+    fecha: '2026-11-08T10:30:00',
+  },
+  {
+    idPago: 2,
+    idDueno: 3,
+    idUnidad: 2,
+    idValorAlicuota: 2,
+    idComprobante: 2,
+    concepto: 'Alícuota Noviembre 2026 - Depto 402',
+    descripcion: 'Depósito en ventanilla',
+    fecha: '2026-11-09T15:15:00',
+  },
+];
+
+export const mockCategorias: Categoria[] = [
+  {
+    id: 1,
+    nombre: 'Seguridad y Vigilancia',
+    descripcion: 'Servicios de guardianía 24/7 y monitoreo.',
+    tipo: 'RECURRENTE',
+  },
+  {
+    id: 2,
+    nombre: 'Mantenimiento de Áreas Verdes',
+    descripcion: 'Poda, limpieza de jardines y paisajismo.',
+    tipo: 'RECURRENTE',
+  },
+  {
+    id: 3,
+    nombre: 'Reparaciones Eléctricas',
+    descripcion: 'Arreglos eventuales de luminarias y tableros.',
+    tipo: 'NO_RECURRENTE',
+  },
+];
+
+export const mockProveedores: Proveedor[] = [
+  {
+    idProveedor: 1,
+    identificacion: 'RUC',
+    numeroIdentificacion: '1790012345001',
+    nombre: 'SeguriCorp S.A.',
+    telefono: '022334455',
+    email: 'facturacion@seguricorp.ec',
+    direccion: 'Av. Amazonas N21-147',
+    detalleServicio: 'Vigilancia física y monitoreo CCTV',
+  },
+  {
+    idProveedor: 2,
+    identificacion: 'CEDULA',
+    numeroIdentificacion: '1714567890',
+    nombre: 'EcoJardines Servicios',
+    telefono: '0993344556',
+    email: 'contacto@ecojardines.ec',
+    direccion: 'Cumbayá, Calle Eloy Alfaro 12',
+    detalleServicio: 'Mantenimiento de jardines y poda',
+  },
+];
+
+export const mockGastos: Gasto[] = [
+  {
+    idGasto: 1,
+    idCondominio: 1,
+    idCategoria: 1,
+    idProveedor: 1,
+    idComprobante: 3,
+    concepto: 'Servicio de guardianía noviembre',
+    descripcion: 'Factura mensual por 2 guardias turno rotativo',
+    monto: 1450.0,
+    fecha: '2026-11-28T09:00:00',
+  },
+  {
+    idGasto: 2,
+    idCondominio: 1,
+    idCategoria: 2,
+    idProveedor: 2,
+    idComprobante: 4,
+    concepto: 'Mantenimiento jardines noviembre',
+    descripcion: 'Poda de arbustos y fertilización',
+    monto: 280.0,
+    fecha: '2026-11-29T16:40:00',
+  },
+];
