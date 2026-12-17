@@ -1,6 +1,5 @@
 import {
   Building2,
-  CreditCard,
   FileCheck,
   FolderKanban,
   Home,
@@ -29,8 +28,7 @@ const adminNavItems: NavItem[] = [
   { to: '/admin/condominios', label: 'Condominios', icon: <Building2 className="w-4 h-4" /> },
   { to: '/admin/unidades', label: 'Unidades', icon: <Home className="w-4 h-4" /> },
   { to: '/admin/tipos-alicuota', label: 'Tipos de alícuota', icon: <Tags className="w-4 h-4" /> },
-  { to: '/admin/valores-alicuota', label: 'Asignar alícuotas', icon: <Wallet className="w-4 h-4" /> },
-  { to: '/admin/pagos', label: 'Pagos', icon: <CreditCard className="w-4 h-4" /> },
+  { to: '/admin/alicuotas-pagos', label: 'Alícuotas y pagos', icon: <Wallet className="w-4 h-4" /> },
   { to: '/admin/gastos', label: 'Gastos', icon: <Receipt className="w-4 h-4" /> },
   { to: '/admin/categorias', label: 'Categorías', icon: <FolderKanban className="w-4 h-4" /> },
   { to: '/admin/proveedores', label: 'Proveedores', icon: <Truck className="w-4 h-4" /> },
@@ -40,8 +38,7 @@ const adminNavItems: NavItem[] = [
 const duenoNavItems: NavItem[] = [
   { to: '/dueno/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
   { to: '/dueno/unidades', label: 'Mis unidades', icon: <Home className="w-4 h-4" /> },
-  { to: '/dueno/alicuotas', label: 'Mis alícuotas', icon: <Wallet className="w-4 h-4" /> },
-  { to: '/dueno/pagos', label: 'Pagos Alícuotas', icon: <CreditCard className="w-4 h-4" /> },
+  { to: '/dueno/alicuotas', label: 'Mis alícuotas y pagos', icon: <Wallet className="w-4 h-4" /> },
   { to: '/dueno/comprobantes', label: 'Mis comprobantes', icon: <FileCheck className="w-4 h-4" /> },
   { to: '/dueno/perfil', label: 'Mi perfil', icon: <UserCircle className="w-4 h-4" /> },
 ];

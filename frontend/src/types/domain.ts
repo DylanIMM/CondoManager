@@ -57,6 +57,7 @@ export interface TipoAlicuota {
   idTipoAlicuota: number;
   nombre: string;
   descripcion: string;
+  esRecurrente: boolean;
 }
 
 export interface ValorAlicuota {

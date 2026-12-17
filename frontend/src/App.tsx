@@ -3,8 +3,8 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { MainLayout } from './layouts/MainLayout';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { AlicuotasPagosAdminPage } from './pages/alicuotas/AlicuotasPagosAdminPage';
 import { TiposAlicuotaPage } from './pages/alicuotas/TiposAlicuotaPage';
-import { ValoresAlicuotaPage } from './pages/alicuotas/ValoresAlicuotaPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { CategoriasPage } from './pages/categorias/CategoriasPage';
 import { ComprobantesPage } from './pages/comprobantes/ComprobantesPage';
@@ -99,18 +99,10 @@ export function App() {
             }
           />
           <Route
-            path="/admin/valores-alicuota"
+            path="/admin/alicuotas-pagos"
             element={
               <ProtectedRoute allowedRole="ADMIN">
-                <ValoresAlicuotaPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/pagos"
-            element={
-              <ProtectedRoute allowedRole="ADMIN">
-                <PagosPage />
+                <AlicuotasPagosAdminPage />
               </ProtectedRoute>
             }
           />

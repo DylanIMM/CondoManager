@@ -1,9 +1,9 @@
-import { Edit2, Plus, Trash2 } from 'lucide-react';
+  import { Edit2, Plus } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { PageHeader } from '../../components/common/PageHeader';
-import { ConfirmDialog } from '../../components/feedback/ConfirmDialog';
+import { StatusBadge } from '../../components/common/StatusBadge';
 import { Modal } from '../../components/feedback/Modal';
-import { FormField, TextareaField } from '../../components/forms/FormField';
+import { FormField, SelectField, TextareaField } from '../../components/forms/FormField';
 import { DataTable, type Column } from '../../components/tables/DataTable';
 import { db, nextId } from '../../services/mockService';
 import type { TipoAlicuota } from '../../types/domain';
@@ -14,18 +14,25 @@ export function TiposAlicuotaPage() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<TipoAlicuota | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<TipoAlicuota | null>(null);
-  const [form, setForm] = useState({ nombre: '', descripcion: '' });
+  const [form, setForm] = useState({
+    nombre: '',
+    descripcion: '',
+    esRecurrente: true,
+  });
 
   const openCreate = () => {
     setEditing(null);
-    setForm({ nombre: '', descripcion: '' });
+    setForm({ nombre: '', descripcion: '', esRecurrente: true });
     setModalOpen(true);
   };
 
   const openEdit = (t: TipoAlicuota) => {
     setEditing(t);
-    setForm({ nombre: t.nombre, descripcion: t.descripcion });
+    setForm({
+      nombre: t.nombre,
+      descripcion: t.descripcion,
+      esRecurrente: t.esRecurrente,
+    });
     setModalOpen(true);
   };
 
@@ -57,27 +64,27 @@ export function TiposAlicuotaPage() {
     },
     { key: 'descripcion', header: 'Descripción', render: (t) => t.descripcion },
     {
+      key: 'esRecurrente',
+      header: 'Recurrencia',
+      render: (t) => (
+        <StatusBadge
+          label={t.esRecurrente ? 'Recurrente' : 'No recurrente'}
+          variant={t.esRecurrente ? 'info' : 'neutral'}
+        />
+      ),
+    },
+    {
       key: 'acciones',
       header: 'Acciones',
       render: (t) => (
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => openEdit(t)}
-            className="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary"
-            title="Editar"
-          >
-            <Edit2 className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setDeleteTarget(t)}
-            className="p-1.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-error"
-            title="Eliminar"
-          >
-            <Trash2 className="w-4 h-4" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => openEdit(t)}
+          className="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary"
+          title="Editar"
+        >
+          <Edit2 className="w-4 h-4" />
+        </button>
       ),
     },
   ];
@@ -121,6 +128,18 @@ export function TiposAlicuotaPage() {
             value={form.nombre}
             onChange={(e) => setForm({ ...form, nombre: e.target.value })}
           />
+          <SelectField
+            label="Recurrencia"
+            required
+            value={form.esRecurrente ? 'true' : 'false'}
+            onChange={(e) =>
+              setForm({ ...form, esRecurrente: e.target.value === 'true' })
+            }
+            options={[
+              { value: 'true', label: 'Recurrente' },
+              { value: 'false', label: 'No recurrente' },
+            ]}
+          />
           <TextareaField
             label="Descripción"
             required
@@ -144,23 +163,6 @@ export function TiposAlicuotaPage() {
           </div>
         </form>
       </Modal>
-
-      <ConfirmDialog
-        open={Boolean(deleteTarget)}
-        title="Eliminar tipo de alícuota"
-        message={`¿Estás seguro de eliminar el tipo "${deleteTarget?.nombre}"?`}
-        onClose={() => setDeleteTarget(null)}
-        onConfirm={() => {
-          if (deleteTarget) {
-            const idx = db.tiposAlicuota.findIndex(
-              (t) => t.idTipoAlicuota === deleteTarget.idTipoAlicuota,
-            );
-            if (idx >= 0) db.tiposAlicuota.splice(idx, 1);
-            setDeleteTarget(null);
-            refresh();
-          }
-        }}
-      />
     </div>
   );
 }

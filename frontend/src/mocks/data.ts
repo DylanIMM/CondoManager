@@ -165,16 +165,19 @@ export const mockTiposAlicuota: TipoAlicuota[] = [
     idTipoAlicuota: 1,
     nombre: 'Alícuota Ordinaria Mensual',
     descripcion: 'Mantenimiento general, limpieza y seguridad.',
+    esRecurrente: true,
   },
   {
     idTipoAlicuota: 2,
     nombre: 'Fondo de Reserva',
     descripcion: 'Aporte extraordinario para reparaciones mayores.',
+    esRecurrente: false,
   },
   {
     idTipoAlicuota: 3,
     nombre: 'Mantenimiento de Ascensores',
     descripcion: 'Cuota específica para servicio técnico de elevadores.',
+    esRecurrente: true,
   },
 ];
 

@@ -1,18 +1,31 @@
 import { Eye, FileText, Plus, Trash2 } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { PageHeader } from '../../components/common/PageHeader';
 import { ConfirmDialog } from '../../components/feedback/ConfirmDialog';
 import { Modal } from '../../components/feedback/Modal';
 import { FileUpload, FormField, SelectField, TextareaField } from '../../components/forms/FormField';
 import { DataTable, type Column } from '../../components/tables/DataTable';
 import { useAuth } from '../../context/AuthContext';
-import { db, formatCurrency, formatDate, nextId } from '../../services/mockService';
+import {
+  db,
+  ensureNextRecurringAlicuota,
+  formatCurrency,
+  formatDate,
+  nextId,
+  scheduleOverdueRecurringAlicuotas,
+} from '../../services/mockService';
 import type { PagoAlicuota } from '../../types/domain';
 
 export function PagosPage() {
   const { user, selectedCondominioId } = useAuth();
   const [, setVersion] = useState(0);
   const refresh = () => setVersion((v) => v + 1);
+
+  useEffect(() => {
+    return scheduleOverdueRecurringAlicuotas(() =>
+      setVersion((version) => version + 1),
+    );
+  }, []);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [detailTarget, setDetailTarget] = useState<PagoAlicuota | null>(null);
@@ -48,6 +61,9 @@ export function PagosPage() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const unidad = db.unidades.find((u) => u.idUnidad === Number(form.idUnidad));
+    const valorPagado = db.valoresAlicuota.find(
+      (valor) => valor.idValorAlicuota === Number(form.idValorAlicuota),
+    );
     const compId = nextId(
       db.comprobantes as unknown as Array<Record<string, unknown>>,
       'idComprobante',
@@ -71,6 +87,7 @@ export function PagosPage() {
       fecha: form.fecha,
     });
 
+    if (valorPagado) ensureNextRecurringAlicuota(valorPagado);
     setModalOpen(false);
     setSelectedFile(null);
     refresh();

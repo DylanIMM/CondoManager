@@ -100,6 +100,7 @@ class TipoAlicuota {
     - idTipoAlicuota: number
     - nombre: string
     - descripcion: string
+    - esRecurrente: boolean
 }
 
 class ValorAlicuota {

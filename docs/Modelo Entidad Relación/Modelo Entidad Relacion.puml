@@ -62,6 +62,7 @@ entity "Tipo_Alicuota" as TipoAlicuota {
     --
     nombre : VARCHAR
     descripcion : VARCHAR
+    esRecurrente : BOOLEAN
 }
 
 entity "Valor_Alicuota" as ValorAlicuota {

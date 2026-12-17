@@ -57,26 +57,6 @@ export function LoginPage() {
           <h1 className="text-4xl font-bold text-on-primary leading-tight mb-4">
             Administración de condominios y unidades inmobiliarias
           </h1>
-          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 mt-6">
-            <div>
-              <span className="text-[11px] text-on-primary-container uppercase block">Roles</span>
-              <span className="text-base font-semibold text-on-primary mt-1 block">
-                Admin / Dueño
-              </span>
-            </div>
-            <div>
-              <span className="text-[11px] text-on-primary-container uppercase block">Inmuebles</span>
-              <span className="text-base font-semibold text-on-primary mt-1 block">
-                Edificio / Conjunto
-              </span>
-            </div>
-            <div>
-              <span className="text-[11px] text-on-primary-container uppercase block">Respaldo</span>
-              <span className="text-base font-semibold text-on-primary mt-1 block">
-                Comprobantes
-              </span>
-            </div>
-          </div>
         </div>
 
         <div className="relative z-10 text-xs text-on-primary-container pt-6 border-t border-white/15">
@@ -155,14 +135,22 @@ export function LoginPage() {
               <button
                 type="button"
                 onClick={() => fillDemo('admin@condomanager.ec', 'admin123')}
-                className="px-3 py-2 text-xs font-semibold rounded-lg border border-outline-variant hover:bg-surface-container-low text-on-surface transition-colors"
+                className={`px-3 py-2 text-xs font-semibold rounded-lg border transition-colors ${
+                  email.trim().toLowerCase() === 'admin@condomanager.ec'
+                    ? 'border-primary bg-surface-container-low text-primary ring-2 ring-primary/20'
+                    : 'border-outline-variant hover:bg-surface-container-low text-on-surface'
+                }`}
               >
                 Administrador
               </button>
               <button
                 type="button"
                 onClick={() => fillDemo('dueno@condomanager.ec', 'dueno123')}
-                className="px-3 py-2 text-xs font-semibold rounded-lg border border-outline-variant hover:bg-surface-container-low text-on-surface transition-colors"
+                className={`px-3 py-2 text-xs font-semibold rounded-lg border transition-colors ${
+                  email.trim().toLowerCase() === 'dueno@condomanager.ec'
+                    ? 'border-primary bg-surface-container-low text-primary ring-2 ring-primary/20'
+                    : 'border-outline-variant hover:bg-surface-container-low text-on-surface'
+                }`}
               >
                 Dueño
               </button>

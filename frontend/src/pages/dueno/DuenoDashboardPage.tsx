@@ -21,7 +21,7 @@ export function DuenoDashboardPage() {
         subtitle={`Bienvenido, ${user?.nombre} ${user?.apellido}`}
         actions={
           <Link
-            to="/dueno/registrar-pago"
+            to="/dueno/alicuotas"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-secondary-container text-on-primary text-sm font-semibold"
           >
             <CreditCard className="w-4 h-4" />
